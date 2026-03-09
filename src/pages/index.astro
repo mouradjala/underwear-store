@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import { products, categories } from '../data/products.js';
+
+const featuredProducts = products.filter(p => p.featured);
+const shopCategories = categories.filter(c => c.id !== 'all');
+---
+
+<Layout title="Nūra Intimates | نورة — Premium Women's Underwear · Morocco">
+  <Navbar currentPage="home" />
+  <CartDrawer />
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/hero.png" alt="Nūra Intimates" />
+    </div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tag">✨ New Spring Collection 2026</div>
+        <h1 class="hero-title">
+          Radiance<br/>You <span class="highlight">Wear</span>
+        </h1>
+        <p class="hero-subtitle">
+          Discover Nūra — premium women's underwear crafted with elegance for the modern Moroccan woman. Luxury you deserve, every day.
+        </p>
+        <div class="hero-cta">
+          <a href="/shop" class="btn btn-primary btn-lg">Shop Collection</a>
+          <a href="/about" class="btn btn-outline-white btn-lg">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/images/hero-lifestyle.png" alt="Nūra Intimates Lifestyle" />
+        <div class="floating-card">
+          <div class="fc-number">500+</div>
+          <div class="fc-label">Happy Customers 🇲🇦</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CATEGORIES ══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Shop by Category</h2>
+        <p class="subtitle">Find your perfect fit across our curated collections</p>
+        <div class="section-line"></div>
+      </div>
+      <div class="categories-grid">
+        {shopCategories.map((cat, i) => (
+          <a href="/shop" class={`category-card reveal delay-${i + 1}`}>
+            <div class="cat-icon">{cat.icon}</div>
+            <div class="cat-name">{cat.name}</div>
+            <div class="cat-name-ar">{cat.nameAr}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FEATURED PRODUCTS ══════════ -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Featured Picks</h2>
+        <p class="subtitle">Our editors' top choices for the season</p>
+        <div class="section-line"></div>
+      </div>
+      <div class="product-grid">
+        {featuredProducts.map(product => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+      <div class="text-center" style="margin-top: var(--space-2xl);">
+        <a href="/shop" class="btn btn-secondary">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ WHY NŪRA ══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Why Nūra?</h2>
+        <p class="subtitle">الجمال الذي ترتدينه — The beauty you wear</p>
+        <div class="section-line"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">🌿</div>
+          <h4>Premium Fabrics</h4>
+          <p>Carefully selected silk, lace, and organic cotton for unmatched comfort against your skin.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">🇲🇦</div>
+          <h4>Made for Morocco</h4>
+          <p>Designed with the Moroccan woman in mind — celebrating confidence, elegance, and cultural pride.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">📦</div>
+          <h4>Discreet Delivery</h4>
+          <p>Free shipping across Morocco with discreet, beautifully branded packaging. Cash on delivery available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ NEWSLETTER ══════════ -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="newsletter reveal">
+        <h2>Join the Nūra Family</h2>
+        <p>Get 15% off your first order + exclusive access to new arrivals and Moroccan-only promotions.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value='Thank you! 🌸'; this.querySelector('button').textContent='Subscribed ✓';">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

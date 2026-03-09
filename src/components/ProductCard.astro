@@ -1,0 +1,42 @@
+---
+const { product } = Astro.props;
+---
+
+<div class="product-card reveal" data-product-id={product.id}>
+  <a href={`/product/${product.id}`}>
+    <div class="card-image">
+      <img src={product.image} alt={product.name} loading="lazy" />
+      {product.badge && (
+        <div class="card-badge">
+          <span class:list={['badge', { 'badge-sale': product.badge.includes('%') || product.badge === 'Limited', 'badge-new': product.badge === 'New' }]}>
+            {product.badge}
+          </span>
+        </div>
+      )}
+    </div>
+  </a>
+  <div class="card-actions">
+    <button 
+      class="btn btn-primary btn-sm add-to-cart-quick"
+      data-id={product.id}
+      data-name={product.name}
+      data-price={product.price}
+      data-image={product.image}
+    >
+      Add to Cart
+    </button>
+  </div>
+  <div class="card-body">
+    <a href={`/product/${product.id}`}>
+      <div class="card-name">{product.name}</div>
+      <div class="card-name-ar">{product.nameAr}</div>
+    </a>
+    <div class="card-price">
+      <span class="current">{product.price}</span>
+      <span class="currency">MAD</span>
+      {product.originalPrice && (
+        <span class="original">{product.originalPrice} MAD</span>
+      )}
+    </div>
+  </div>
+</div>

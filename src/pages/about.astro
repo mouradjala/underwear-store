@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+---
+
+<Layout title="Our Story | Nūra Intimates">
+  <Navbar currentPage="about" />
+  <CartDrawer />
+
+  <!-- ══════════ ABOUT HERO ══════════ -->
+  <section class="about-hero">
+    <div class="container">
+      <h1 class="animate-fade-in-up">Our Story</h1>
+      <p class="animate-fade-in-up delay-1">قصتنا — Crafting radiance for the modern Moroccan woman</p>
+    </div>
+  </section>
+
+  <!-- ══════════ BRAND STORY ══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="about-story">
+        <div class="reveal">
+          <img src="/images/hero-lifestyle.png" alt="Nūra Intimates Story" />
+        </div>
+        <div class="reveal delay-2">
+          <h2 style="margin-bottom: var(--space-lg);">Born from Radiance</h2>
+          <p style="margin-bottom: var(--space-lg); line-height: 1.8;">
+            <strong>Nūra</strong> — meaning "light" in Arabic — was born from a simple belief: every woman deserves to feel radiant from the inside out. Founded in Casablanca, we create premium intimates that blend Moroccan heritage with contemporary elegance.
+          </p>
+          <p style="margin-bottom: var(--space-lg); line-height: 1.8;">
+            We noticed a gap in the Moroccan market — women seeking quality, comfortable, and beautiful underwear without compromising on style or cultural sensitivity. Nūra fills that space with care, intention, and an unwavering commitment to quality.
+          </p>
+          <p style="line-height: 1.8;">
+            Every piece is thoughtfully designed using premium fabrics — from silky satin to the finest lace — ensuring that what you wear beneath says just as much about you as what you show the world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ VALUES ══════════ -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Our Values</h2>
+        <p class="subtitle">قيمنا — What guides everything we create</p>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-values-grid">
+        <div class="value-card reveal delay-1">
+          <div class="value-icon">💎</div>
+          <h4>Premium Quality</h4>
+          <p>We source the finest fabrics and work with skilled artisans to deliver underwear that looks, feels, and lasts like luxury should.</p>
+        </div>
+        <div class="value-card reveal delay-2">
+          <div class="value-icon">🌍</div>
+          <h4>Cultural Pride</h4>
+          <p>Rooted in Morocco, inspired by the world. We celebrate the strength and beauty of the Moroccan woman in every design.</p>
+        </div>
+        <div class="value-card reveal delay-3">
+          <div class="value-icon">🤝</div>
+          <h4>Body Positivity</h4>
+          <p>Every size, every shape, every woman. Our inclusive sizing ensures every woman finds her perfect fit at Nūra.</p>
+        </div>
+        <div class="value-card reveal delay-4">
+          <div class="value-icon">🌱</div>
+          <h4>Sustainability</h4>
+          <p>We're committed to reducing our footprint with eco-friendly packaging and responsibly sourced materials.</p>
+        </div>
+        <div class="value-card reveal delay-5">
+          <div class="value-icon">🔒</div>
+          <h4>Privacy First</h4>
+          <p>Discreet packaging and billing because your intimate choices are yours alone. We respect your privacy completely.</p>
+        </div>
+        <div class="value-card reveal delay-6">
+          <div class="value-icon">❤️</div>
+          <h4>Community</h4>
+          <p>Nūra is more than a brand — it's a community of confident women supporting each other and radiating from within.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ NUMBERS ══════════ -->
+  <section class="section">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); text-align: center;">
+        <div class="reveal delay-1">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--rose-gold); margin-bottom: var(--space-xs);">500+</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Happy Customers</div>
+        </div>
+        <div class="reveal delay-2">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--rose-gold); margin-bottom: var(--space-xs);">24</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Cities Delivered</div>
+        </div>
+        <div class="reveal delay-3">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--rose-gold); margin-bottom: var(--space-xs);">4.8★</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Average Rating</div>
+        </div>
+        <div class="reveal delay-4">
+          <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--rose-gold); margin-bottom: var(--space-xs);">100%</div>
+          <div style="color: var(--text-muted); font-size: 0.9rem;">Discreet Packaging</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section class="section" style="background: var(--white);">
+    <div class="container">
+      <div class="newsletter reveal">
+        <h2>Experience Nūra</h2>
+        <p>Discover the perfect intimates for you. Free shipping across Morocco on your first order.</p>
+        <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+          <a href="/shop" class="btn btn-primary btn-lg">Shop Now</a>
+          <a href="https://wa.me/212600000000" class="btn btn-outline-white btn-lg" target="_blank" rel="noopener">
+            💬 Chat with Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import { products, categories } from '../data/products.js';
+---
+
+<Layout title="Shop Collections | Nūra Intimates">
+  <Navbar currentPage="shop" />
+  <CartDrawer />
+
+  <!-- ══════════ SHOP HEADER ══════════ -->
+  <section class="shop-hero">
+    <div class="container">
+      <div class="section-header">
+        <h1>Our Collection</h1>
+        <p class="subtitle">تشكيلتنا — Explore premium intimates crafted for you</p>
+        <div class="section-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FILTER + PRODUCTS ══════════ -->
+  <section class="section" style="padding-top: var(--space-xl);">
+    <div class="container">
+      <div class="filter-bar" id="filter-bar">
+        {categories.map(cat => (
+          <button 
+            class:list={['filter-btn', { active: cat.id === 'all' }]}
+            data-category={cat.id}
+          >
+            {cat.icon} {cat.name}
+          </button>
+        ))}
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        {products.map(product => (
+          <div class="product-wrapper" data-category={product.category}>
+            <ProductCard product={product} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Category filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productWrappers = document.querySelectorAll('.product-wrapper');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Update active state
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const category = btn.dataset.category;
+
+      productWrappers.forEach(wrapper => {
+        if (category === 'all' || wrapper.dataset.category === category) {
+          wrapper.style.display = '';
+          wrapper.style.animation = 'fadeInUp 0.4s ease forwards';
+        } else {
+          wrapper.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

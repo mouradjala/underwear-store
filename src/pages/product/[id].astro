@@ -1,0 +1,165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CartDrawer from '../../components/CartDrawer.astro';
+import { products } from '../../data/products.js';
+
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+// Get related products (same category, excluding current)
+const related = products
+  .filter(p => p.category === product.category && p.id !== product.id)
+  .slice(0, 3);
+
+// If not enough related, add random ones
+if (related.length < 3) {
+  const others = products.filter(p => p.id !== product.id && !related.includes(p));
+  while (related.length < 3 && others.length > 0) {
+    related.push(others.shift());
+  }
+}
+---
+
+<Layout title={`${product.name} | Nūra Intimates`} description={product.description}>
+  <Navbar currentPage="shop" />
+  <CartDrawer />
+
+  <section class="product-detail">
+    <div class="container">
+      <div class="detail-grid">
+        <!-- Product Image -->
+        <div class="detail-image animate-fade-in">
+          <img src={product.image} alt={product.name} />
+          {product.badge && (
+            <div style="position: absolute; top: 1.5rem; left: 1.5rem;">
+              <span class:list={['badge', { 'badge-sale': product.badge.includes('%') || product.badge === 'Limited', 'badge-new': product.badge === 'New' }]}>
+                {product.badge}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <!-- Product Info -->
+        <div class="detail-info animate-slide-in-right">
+          <div class="detail-category">
+            {product.category}
+          </div>
+          <h1 class="detail-name">{product.name}</h1>
+          <div class="detail-name-ar">{product.nameAr}</div>
+
+          <div class="detail-price">
+            <span class="current">{product.price} MAD</span>
+            {product.originalPrice && (
+              <span class="original">{product.originalPrice} MAD</span>
+            )}
+          </div>
+
+          <p class="detail-description">
+            {product.description}
+          </p>
+
+          <!-- Size Selector -->
+          <div class="option-group">
+            <div class="option-label">Size</div>
+            <div class="size-options">
+              {product.sizes.map((size, i) => (
+                <button class:list={['size-btn', { selected: i === 1 }]} data-size={size}>
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="option-group">
+            <div class="option-label">Color</div>
+            <div class="color-options">
+              {product.colors.map((color, i) => (
+                <button class:list={['color-btn', { selected: i === 0 }]} data-color={color}>
+                  {color}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Add to Cart -->
+          <button 
+            class="btn btn-primary add-to-cart-btn"
+            id="detail-add-to-cart"
+            data-id={product.id}
+            data-name={product.name}
+            data-price={product.price}
+            data-image={product.image}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            Add to Cart — {product.price} MAD
+          </button>
+
+          <!-- Features -->
+          <div class="detail-features">
+            <div class="feature-item">
+              <span class="feature-icon">🚚</span>
+              <span>Free shipping across Morocco</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">💰</span>
+              <span>Cash on delivery available</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🔄</span>
+              <span>14-day easy returns</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📦</span>
+              <span>Discreet packaging</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ RELATED PRODUCTS ══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>You May Also Love</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="product-grid">
+        {related.map(p => (
+          <ProductCard product={p} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<script>
+  // Size selector logic
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+
+  // Color selector logic
+  document.querySelectorAll('.color-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+</script>
